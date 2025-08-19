@@ -1,32 +1,38 @@
 package org.fastcampus.student_management.application.student;
 
+import java.util.List;
 import org.fastcampus.student_management.application.student.dto.StudentInfoDto;
+import org.fastcampus.student_management.domain.Course;
 import org.fastcampus.student_management.domain.Student;
+import org.fastcampus.student_management.repo.CourseRepository;
 import org.fastcampus.student_management.repo.StudentRepository;
 
 public class StudentService {
 
-  private final StudentRepository studentRepository;
+    private final StudentRepository studentRepository;
 
-  public StudentService(StudentRepository studentRepository) {
-    this.studentRepository = studentRepository;
-  }
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
+    }
 
-  public void saveStudent(StudentInfoDto studentInfoDto) {
-    Student student = new Student(studentInfoDto.getName(), studentInfoDto.getAge(), studentInfoDto.getAddress());
-    studentRepository.save(student);
-  }
+    public void saveStudent(StudentInfoDto studentInfoDto) {
+        Student student = new Student(studentInfoDto.getName(), studentInfoDto.getAge(),
+                studentInfoDto.getAddress());
+        studentRepository.save(student);
+    }
 
-  public Student getStudent(String name) {
-    return studentRepository.findByName(name)
-        .orElseThrow(() -> new IllegalArgumentException("해당하는 학생이 없습니다."));
-  }
+    public Student getStudent(String name) {
+        return studentRepository.findByName(name)
+                .orElseThrow(() -> new IllegalArgumentException("해당하는 학생이 없습니다."));
+    }
 
-  public void activateStudent(String name) {
-    // TODO: 과제 구현 부분
-  }
+    public void activateStudent(String name) {
+        Student student = getStudent(name);
+        student.changeActivate();
+    }
 
-  public void deactivateStudent(String name) {
-    // TODO: 과제 구현 부분
-  }
+    public void deactivateStudent(String name) {
+        Student student = getStudent(name);
+        student.changeDeactivate();
+    }
 }

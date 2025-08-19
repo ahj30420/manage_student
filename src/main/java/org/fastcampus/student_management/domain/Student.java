@@ -29,7 +29,22 @@ public class Student {
   public String getAddress() {
     return address;
   }
+
   public boolean isActivate() {
     return activated;
+  }
+
+  public void changeActivate() {
+    if (this.activated) {
+      throw new IllegalArgumentException();
+    }
+    this.activated = true;
+  }
+
+  public void changeDeactivate() {
+    if (!this.activated) {
+      throw new IllegalArgumentException();
+    }
+    this.activated = false;
   }
 }
